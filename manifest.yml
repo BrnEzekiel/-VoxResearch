@@ -75,7 +75,8 @@ permissions:
   external:
     fetch:
       backend:
-        - 'https://api.meta.ai'
+        - address: 'https://api.meta.ai'
+          inScopeEUD: true
 app:
   runtime:
     name: nodejs24.x

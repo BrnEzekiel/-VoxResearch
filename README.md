@@ -37,7 +37,9 @@ Defined in [`manifest.yml`](manifest.yml) (runtime: `nodejs24.x`, `256 MB`, `arm
 ### Permissions & Egress
 
 - **Scopes**: `read:page:confluence`, `write:page:confluence`, `storage:app`
-- **External fetch**: `https://api.meta.ai`
+- **External fetch**: `https://api.meta.ai` (`inScopeEUD: true`, structured egress entry)
+
+> **Note on `app.rovo` (due 5 Jan 2027):** Atlassian's server-side linter warns that `app.rovo` will be required for `rovo:mcp` modules starting 5 Jan 2027. As of `@forge/cli@16.2.0` (`@forge/manifest@13.11.0`), the local schema still rejects `app.rovo` with `valid-document-required`, so it is intentionally omitted until Atlassian publishes the updated CLI schema.
 
 ## Project Structure
 
@@ -60,7 +62,7 @@ Defined in [`manifest.yml`](manifest.yml) (runtime: `nodejs24.x`, `256 MB`, `arm
 
 ## Prerequisites
 
-- **Node.js** 20 or later
+- **Node.js** `^22.23.4`, `^24.22.1`, or `>=26.12.1` (required by `@forge/cli@16.x`)
 - **Atlassian Forge CLI** (`npm install -g @forge/cli`) logged in via `forge login`
 - An Atlassian Confluence Cloud site (or provisioned Codegeist dev site)
 - A Meta API key for `https://api.meta.ai/v1/responses`
