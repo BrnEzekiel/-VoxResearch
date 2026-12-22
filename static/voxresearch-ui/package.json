@@ -1,5 +1,6 @@
 {
-  "name": "confluence-macro-custom-ui-static",
+  "name": "voxresearch-ui",
+  "description": "Custom UI React frontend for VoxResearch for Confluence.",
   "version": "0.1.86-next.4",
   "private": true,
   "homepage": ".",

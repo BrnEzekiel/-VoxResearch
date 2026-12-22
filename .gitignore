@@ -49,4 +49,9 @@ Thumbs.db
 *.wmv
 
 
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
 /.forge/
