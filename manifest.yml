@@ -1,0 +1,84 @@
+modules:
+  macro:
+    - key: voxresearch-macro
+      resource: main
+      resolver:
+        function: resolver
+      title: VoxResearch Assistant
+      description: Ask anything and get a live cited answer with sources.
+      icon: resource:main;icon.svg
+    - key: voxresearch-macro-lower
+      resource: main
+      resolver:
+        function: resolver
+      title: voxresearch assistant
+      description: Ask anything (voxresearch) and get a live cited answer with sources.
+      icon: resource:main;icon.svg
+  confluence:contextMenu:
+    - key: voxresearch-selection
+      resource: main
+      resolver:
+        function: resolver
+      title: VoxResearch selection
+      icon: resource:main;icon.svg
+  rovo:agent:
+    - key: voxresearch-agent
+      name: VoxResearch Agent
+      description: Answers questions with live web citations via VoxResearch.
+      prompt: >
+        You are the VoxResearch assistant. Answer the user's questions using
+        the voxresearch-research action, which returns a cited answer from
+        live web search. Always call the action for factual questions instead
+        of answering from memory. Present the answer, then list the sources.
+      conversationStarters:
+        - Research a topic for me with sources
+        - What does the web say about my question?
+      actions:
+        - voxresearch-research
+  rovo:mcp:
+    - key: voxresearch-mcp
+      name: VoxResearch MCP
+      tools:
+        - voxresearch-research
+  action:
+    - key: voxresearch-research
+      name: Research the live web
+      function: researchActionFn
+      actionVerb: GET
+      description: >
+        Research any question on the live web and return a cited answer
+        with source titles and URLs.
+      inputs:
+        query:
+          title: Query
+          type: string
+          required: true
+          description: The question to research on the live web.
+        context:
+          title: Context
+          type: string
+          required: false
+          description: Optional background context for the question.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: researchActionFn
+      handler: index.researchAction
+resources:
+  - key: main
+    path: static/voxresearch-ui/build
+permissions:
+  scopes:
+    - read:page:confluence
+    - write:page:confluence
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - 'https://api.meta.ai'
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/9da52e8a-6591-4c63-80da-8565c85dd11e
